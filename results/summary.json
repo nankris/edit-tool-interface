@@ -1,0 +1,87 @@
+{
+  "n_tasks": 11,
+  "interfaces": [
+    "patch",
+    "str_replace",
+    "hash_anchor"
+  ],
+  "aggregates": {
+    "patch": {
+      "n": 11,
+      "edit_rejection_rate": 0.1818,
+      "wrong_location_rate": 0.0909,
+      "retries_total": 1,
+      "retries_avg": 0.0909,
+      "functional_correctness_rate": 0.7273,
+      "apply_ok_count": 8,
+      "rejected_count": 2,
+      "wrong_location_count": 1,
+      "functional_ok_count": 8
+    },
+    "str_replace": {
+      "n": 11,
+      "edit_rejection_rate": 0.4545,
+      "wrong_location_rate": 0.0909,
+      "retries_total": 1,
+      "retries_avg": 0.0909,
+      "functional_correctness_rate": 0.4545,
+      "apply_ok_count": 5,
+      "rejected_count": 5,
+      "wrong_location_count": 1,
+      "functional_ok_count": 5
+    },
+    "hash_anchor": {
+      "n": 11,
+      "edit_rejection_rate": 0.0,
+      "wrong_location_rate": 0.0,
+      "retries_total": 1,
+      "retries_avg": 0.0909,
+      "functional_correctness_rate": 1.0,
+      "apply_ok_count": 11,
+      "rejected_count": 0,
+      "wrong_location_count": 0,
+      "functional_ok_count": 11
+    }
+  },
+  "method": "Oracle intended change fixed; stress-aware conversion to each edit format (ambiguous/minimal old_string, whitespace drift, stale snapshot anchors); one refresh retry for stale_file.",
+  "display": {
+    "patch": {
+      "functional_correctness": "72.7% (8/11)",
+      "edit_rejection": "18.2% (2/11)",
+      "wrong_location": "9.1% (1/11)",
+      "retries_avg": 0.0909
+    },
+    "str_replace": {
+      "functional_correctness": "45.5% (5/11)",
+      "edit_rejection": "45.5% (5/11)",
+      "wrong_location": "9.1% (1/11)",
+      "retries_avg": 0.0909
+    },
+    "hash_anchor": {
+      "functional_correctness": "100.0% (11/11)",
+      "edit_rejection": "0.0% (0/11)",
+      "wrong_location": "0.0% (0/11)",
+      "retries_avg": 0.0909
+    }
+  },
+  "codex_arm": {
+    "codex_login": "ok (ChatGPT)",
+    "sandbox": "read-only \u2014 could not write files",
+    "proposed_format": "unified-diff style hunk in chat",
+    "apply_via_our_backends": {
+      "str_replace": {
+        "apply_ok": true,
+        "functional_ok": true
+      },
+      "patch": {
+        "apply_ok": true,
+        "functional_ok": true
+      },
+      "hash_anchor": {
+        "apply_ok": true,
+        "functional_ok": true
+      }
+    },
+    "note": "codex exec authenticated and correctly identified the T01 fix, but the sandbox was read-only so it could not apply. We captured its proposed old/new strings and fed them through all three local apply backends \u2014 all succeeded on the happy-path control. Core experiment remains oracle\u2192format conversion across 11 tasks."
+  }
+}

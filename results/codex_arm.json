@@ -1,0 +1,20 @@
+{
+  "codex_login": "ok (ChatGPT)",
+  "sandbox": "read-only \u2014 could not write files",
+  "proposed_format": "unified-diff style hunk in chat",
+  "apply_via_our_backends": {
+    "str_replace": {
+      "apply_ok": true,
+      "functional_ok": true
+    },
+    "patch": {
+      "apply_ok": true,
+      "functional_ok": true
+    },
+    "hash_anchor": {
+      "apply_ok": true,
+      "functional_ok": true
+    }
+  },
+  "note": "codex exec authenticated and correctly identified the T01 fix, but the sandbox was read-only so it could not apply. We captured its proposed old/new strings and fed them through all three local apply backends \u2014 all succeeded on the happy-path control. Core experiment remains oracle\u2192format conversion across 11 tasks."
+}

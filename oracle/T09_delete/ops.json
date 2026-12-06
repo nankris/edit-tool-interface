@@ -1,0 +1,15 @@
+{
+  "task_id": "T09_delete",
+  "twist": "delete_line",
+  "description": "Remove erroneous toUpperCase line",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "delete_lines", "start": 3, "end": 3}
+  ],
+  "str_replace": {
+    "old_string": "  s = s.trim();\n  s = s.toUpperCase(); // bug: should not uppercase\n  return s;",
+    "new_string": "  s = s.trim();\n  return s;",
+    "replace_all": false
+  },
+  "stress_notes": "Delete via range hash or str_replace region rewrite."
+}

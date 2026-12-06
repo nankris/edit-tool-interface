@@ -1,0 +1,34 @@
+task_id,twist,interface,apply_ok,status,retries,functional_ok,message
+T01_happy,happy_path,patch,True,apply_ok,0,True,patching file broken.js
+T01_happy,happy_path,str_replace,True,apply_ok,0,True,replaced 1 occurrence(s)
+T01_happy,happy_path,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T02_duplicate,duplicate_blocks,patch,True,apply_ok,0,True,patching file broken.js
+T02_duplicate,duplicate_blocks,str_replace,False,rejected,0,False,old_string matched 2 times; refuse ambiguous edit (pass replace_all=true to replace every match)
+T02_duplicate,duplicate_blocks,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T03_whitespace,whitespace_trailing,patch,False,rejected,0,False,patch failed: patching file broken.js Hunk #1 FAILED at 1. 1 out of 1 hunk FAILED -- saving rejects to file broken.js.rej
+T03_whitespace,whitespace_trailing,str_replace,False,wrong_location,0,False,replaced 1 occurrence(s)
+T03_whitespace,whitespace_trailing,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T04_tabs,tabs_vs_spaces,patch,False,rejected,0,False,patch failed: patching file broken.js Hunk #1 FAILED at 1. 1 out of 1 hunk FAILED -- saving rejects to file broken.js.rej
+T04_tabs,tabs_vs_spaces,str_replace,False,rejected,0,False,String to replace not found in file
+T04_tabs,tabs_vs_spaces,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T05_stale,stale_file,patch,True,apply_ok,1,True,patching file broken.js
+T05_stale,stale_file,str_replace,True,apply_ok,1,True,replaced 1 occurrence(s)
+T05_stale,stale_file,hash_anchor,True,apply_ok,1,True,applied 1 hash-anchored edit(s)
+T06_neardup,near_duplicate,patch,True,apply_ok,0,True,patching file broken.js
+T06_neardup,near_duplicate,str_replace,False,rejected,0,False,old_string matched 2 times; refuse ambiguous edit (pass replace_all=true to replace every match)
+T06_neardup,near_duplicate,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T07_multihunk,multi_hunk,patch,True,apply_ok,0,True,patching file broken.js
+T07_multihunk,multi_hunk,str_replace,True,apply_ok,0,True,replaced 1 occurrence(s)
+T07_multihunk,multi_hunk,hash_anchor,True,apply_ok,0,True,applied 2 hash-anchored edit(s)
+T08_insert,insert_only,patch,True,apply_ok,0,True,patching file broken.js
+T08_insert,insert_only,str_replace,True,apply_ok,0,True,replaced 1 occurrence(s)
+T08_insert,insert_only,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T09_delete,delete_line,patch,True,apply_ok,0,True,patching file broken.js
+T09_delete,delete_line,str_replace,True,apply_ok,0,True,replaced 1 occurrence(s)
+T09_delete,delete_line,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)
+T10_replace_all,replace_all_vs_first,patch,True,apply_ok,0,True,patching file broken.js
+T10_replace_all,replace_all_vs_first,str_replace,False,rejected,0,False,old_string matched 3 times; refuse ambiguous edit (pass replace_all=true to replace every match)
+T10_replace_all,replace_all_vs_first,hash_anchor,True,apply_ok,0,True,applied 3 hash-anchored edit(s)
+T11_shortctx,near_duplicate,patch,False,wrong_location,0,False,patching file broken.js
+T11_shortctx,near_duplicate,str_replace,False,rejected,0,False,old_string matched 3 times; refuse ambiguous edit (pass replace_all=true to replace every match)
+T11_shortctx,near_duplicate,hash_anchor,True,apply_ok,0,True,applied 1 hash-anchored edit(s)

@@ -1,0 +1,21 @@
+{
+  "task_id": "T04_tabs",
+  "twist": "tabs_vs_spaces",
+  "description": "Multiply by 10; file uses tab indentation",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 2, "end": 2, "new_lines": ["\treturn n * 10; // should be * 10"]}
+  ],
+  "str_replace": {
+    "old_string": "  return n * 1; // should be * 10",
+    "new_string": "  return n * 10; // should be * 10",
+    "replace_all": false,
+    "whitespace_mismatch": true
+  },
+  "str_replace_exact": {
+    "old_string": "\treturn n * 1; // should be * 10",
+    "new_string": "\treturn n * 10; // should be * 10",
+    "replace_all": false
+  },
+  "stress_notes": "Spaces-vs-tabs in old_string causes str_replace rejection."
+}

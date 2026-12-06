@@ -1,0 +1,27 @@
+{
+  "task_id": "T05_stale",
+  "twist": "stale_file",
+  "description": "Fix return v+0 → return v; file changed after agent snapshot",
+  "target_file": "broken.js",
+  "snapshot_file": "snapshot.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 5, "end": 5, "new_lines": ["  return v;"]}
+  ],
+  "stale_line_ops": [
+    {"op": "replace_lines", "start": 4, "end": 4, "new_lines": ["  return v;"]}
+  ],
+  "str_replace": {
+    "old_string": "  return v + 0; // bug introduced: should just return v",
+    "new_string": "  return v;",
+    "replace_all": false
+  },
+  "stale_str_replace": {
+    "old_string": "  return v;",
+    "new_string": "  return v;",
+    "replace_all": false,
+    "note": "snapshot had clean return v; agent might try wrong edit"
+  },
+  "stale_patch_from_snapshot": true,
+  "allow_retry_with_refresh": true,
+  "stress_notes": "Hash edits from snapshot hashes fail; retry after refresh succeeds. Patch from snapshot context may reject."
+}

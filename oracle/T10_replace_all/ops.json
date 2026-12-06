@@ -1,0 +1,23 @@
+{
+  "task_id": "T10_replace_all",
+  "twist": "replace_all_vs_first",
+  "description": "Rename host legacy→api in all three occurrences",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 1, "end": 1, "new_lines": ["const API = \"http://api.example\";"]},
+    {"op": "replace_lines", "start": 4, "end": 4, "new_lines": ["  return \"http://api.example\" + path;"]},
+    {"op": "replace_lines", "start": 8, "end": 8, "new_lines": ["  return \"http://api.example\" + \"/health\";"]}
+  ],
+  "str_replace": {
+    "old_string": "http://legacy.example",
+    "new_string": "http://api.example",
+    "replace_all": false,
+    "expect_partial_if_first_only": true
+  },
+  "str_replace_all": {
+    "old_string": "http://legacy.example",
+    "new_string": "http://api.example",
+    "replace_all": true
+  },
+  "stress_notes": "First-match-only str_replace leaves two URLs wrong → functional fail (wrong_location/partial)."
+}

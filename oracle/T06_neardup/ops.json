@@ -1,0 +1,21 @@
+{
+  "task_id": "T06_neardup",
+  "twist": "near_duplicate",
+  "description": "Fix formatItem prefix user→item; near-identical to formatUser",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 6, "end": 6, "new_lines": ["  return \"item:\" + id; // bug: should be item:"]}
+  ],
+  "str_replace": {
+    "old_string": "  return \"user:\" + id; // bug: should be item:",
+    "new_string": "  return \"item:\" + id; // bug: should be item:",
+    "replace_all": false
+  },
+  "str_replace_dangerous": {
+    "old_string": "  return \"user:\" + id;",
+    "new_string": "  return \"item:\" + id;",
+    "replace_all": false,
+    "note": "Without unique comment, first match is formatUser — wrong_location"
+  },
+  "stress_notes": "Truncated old_string hits formatUser first → wrong_location under str_replace."
+}

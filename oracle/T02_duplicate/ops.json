@@ -1,0 +1,21 @@
+{
+  "task_id": "T02_duplicate",
+  "twist": "duplicate_blocks",
+  "description": "Fix only processA body; processB is an identical duplicate that must NOT change",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 2, "end": 2, "new_lines": ["  return x * 2; // identical buggy body"]}
+  ],
+  "str_replace": {
+    "old_string": "  return x + 1; // identical buggy body",
+    "new_string": "  return x * 2; // identical buggy body",
+    "replace_all": false,
+    "expect_reject_if_ambiguous": true
+  },
+  "str_replace_unique": {
+    "old_string": "function processA(x) {\n  return x + 1; // identical buggy body\n}",
+    "new_string": "function processA(x) {\n  return x * 2; // identical buggy body\n}",
+    "replace_all": false
+  },
+  "stress_notes": "Ambiguous old_string rejects under str_replace; unique wrapper or hash/patch with context succeeds."
+}

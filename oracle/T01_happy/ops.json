@@ -1,0 +1,15 @@
+{
+  "task_id": "T01_happy",
+  "twist": "happy_path",
+  "description": "Fix subtraction to addition in add()",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 2, "end": 2, "new_lines": ["  return a + b; // bug: should add"]}
+  ],
+  "str_replace": {
+    "old_string": "  return a - b; // bug: should add",
+    "new_string": "  return a + b; // bug: should add",
+    "replace_all": false
+  },
+  "stress_notes": "Unique single-line fix; all interfaces should succeed with perfect oracle conversion."
+}

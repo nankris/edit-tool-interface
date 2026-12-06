@@ -1,0 +1,15 @@
+{
+  "task_id": "T08_insert",
+  "twist": "insert_only",
+  "description": "Insert zero-divisor guard before division",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "insert_after", "line": 1, "new_lines": ["  if (b === 0) return null;"]}
+  ],
+  "str_replace": {
+    "old_string": "function safeDiv(a, b) {\n  return a / b;\n}",
+    "new_string": "function safeDiv(a, b) {\n  if (b === 0) return null;\n  return a / b;\n}",
+    "replace_all": false
+  },
+  "stress_notes": "Insert-after is natural for hash; str_replace/patch rewrite a small region."
+}

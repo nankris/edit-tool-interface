@@ -1,0 +1,21 @@
+{
+  "task_id": "T11_shortctx",
+  "twist": "near_duplicate",
+  "description": "Only mid() must become x+1; left/right stay identity",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 6, "end": 6, "new_lines": ["  return x + 1; // should return x + 1"]}
+  ],
+  "str_replace": {
+    "old_string": "  return x; // should return x + 1",
+    "new_string": "  return x + 1; // should return x + 1",
+    "replace_all": false
+  },
+  "str_replace_dangerous": {
+    "old_string": "  return x;",
+    "new_string": "  return x + 1;",
+    "replace_all": false,
+    "note": "First match is left() — wrong_location"
+  },
+  "stress_notes": "Short old_string without comment anchors to left()."
+}

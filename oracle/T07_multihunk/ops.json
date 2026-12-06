@@ -1,0 +1,15 @@
+{
+  "task_id": "T07_multihunk",
+  "twist": "multi_hunk",
+  "description": "Update TAX constant and label string in two places",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 1, "end": 1, "new_lines": ["const TAX = 0.1; // should be 0.1"]},
+    {"op": "replace_lines", "start": 8, "end": 8, "new_lines": ["  return \"tax=10%\"; // should reflect 10%"]}
+  ],
+  "str_replace_ops": [
+    {"old_string": "const TAX = 0.05; // should be 0.1", "new_string": "const TAX = 0.1; // should be 0.1", "replace_all": false},
+    {"old_string": "  return \"tax=5%\"; // should reflect 10%", "new_string": "  return \"tax=10%\"; // should reflect 10%", "replace_all": false}
+  ],
+  "stress_notes": "Two independent edits; all formats should handle with perfect conversion."
+}

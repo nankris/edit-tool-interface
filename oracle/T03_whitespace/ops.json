@@ -1,0 +1,21 @@
+{
+  "task_id": "T03_whitespace",
+  "twist": "whitespace_trailing",
+  "description": "Change greeting prefix; source line has trailing spaces",
+  "target_file": "broken.js",
+  "line_ops": [
+    {"op": "replace_lines", "start": 2, "end": 2, "new_lines": ["  return 'hello-' + name;"]}
+  ],
+  "str_replace": {
+    "old_string": "  return 'hi-' + name;",
+    "new_string": "  return 'hello-' + name;",
+    "replace_all": false,
+    "whitespace_mismatch": true
+  },
+  "str_replace_exact": {
+    "old_string": "  return 'hi-' + name;   ",
+    "new_string": "  return 'hello-' + name;",
+    "replace_all": false
+  },
+  "stress_notes": "Model-like old_string without trailing spaces fails exact match; exact/hash succeed."
+}
